@@ -1,0 +1,153 @@
+/**
+ * Evaris Form Styles
+ */
+
+.evaris-form-wrapper {
+    max-width: 500px;
+}
+
+.evaris-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.evaris-form__title {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: #323036;
+}
+
+.evaris-form__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.evaris-form__group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #323036;
+}
+
+.evaris-form__group label .required {
+    color: #F36049;
+}
+
+.evaris-form__group input,
+.evaris-form__group textarea {
+    padding: 14px 16px;
+    font-size: 15px;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.evaris-form__group input:focus,
+.evaris-form__group textarea:focus {
+    outline: none;
+    border-color: #F36049;
+    box-shadow: 0 0 0 3px rgba(243, 96, 73, 0.1);
+}
+
+.evaris-form__group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.evaris-form__submit {
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: #F36049;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.evaris-form__submit:hover {
+    background: #e04d36;
+}
+
+.evaris-form__submit:active {
+    transform: scale(0.98);
+}
+
+.evaris-form__submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Success message */
+.evaris-form-success {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.evaris-form-success svg {
+    margin-bottom: 16px;
+}
+
+.evaris-form-success p {
+    font-size: 18px;
+    color: #323036;
+    margin: 0;
+}
+
+/* Error message */
+.evaris-form-error {
+    padding: 14px 16px;
+    background: #FFF5F5;
+    border: 1px solid #FED7D7;
+    border-radius: 8px;
+    color: #C53030;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+/* Loading state */
+.evaris-form--loading .evaris-form__submit {
+    position: relative;
+    color: transparent;
+}
+
+.evaris-form--loading .evaris-form__submit::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #fff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: evaris-spin 0.8s linear infinite;
+}
+
+@keyframes evaris-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .evaris-form__title {
+        font-size: 20px;
+    }
+    
+    .evaris-form__group input,
+    .evaris-form__group textarea {
+        padding: 12px 14px;
+    }
+    
+    .evaris-form__submit {
+        padding: 14px 24px;
+    }
+}
